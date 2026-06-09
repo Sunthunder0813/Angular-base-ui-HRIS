@@ -1,0 +1,126 @@
+<app-navbar></app-navbar>
+
+<div class="dash-layout">
+
+<!-- Sidebar -->
+  <aside class="sidebar">
+    <div class="sidebar-section">Main</div>
+    <a class="sidebar-item" [class.active]="activeMenu==='dashboard'" (click)="setMenu('dashboard')">
+      <i class="ti ti-layout-dashboard icon"></i> Dashboard
+    </a>
+    <a class="sidebar-item" [class.active]="activeMenu==='employees'" (click)="setMenu('employees')">
+      <i class="ti ti-users icon"></i> Employees
+    </a>
+    <a class="sidebar-item" [class.active]="activeMenu==='attendance'" (click)="setMenu('attendance')">
+      <i class="ti ti-calendar-check icon"></i> Attendance
+    </a>
+    <a class="sidebar-item" [class.active]="activeMenu==='leave'" (click)="setMenu('leave')">
+      <i class="ti ti-beach icon"></i> Leave
+    </a>
+
+    <div class="sidebar-section">Finance</div>
+    <a class="sidebar-item" [class.active]="activeMenu==='payroll'" (click)="setMenu('payroll')">
+      <i class="ti ti-cash icon"></i> Payroll
+    </a>
+    <a class="sidebar-item" [class.active]="activeMenu==='payslips'" (click)="setMenu('payslips')">
+      <i class="ti ti-file-invoice icon"></i> Payslips
+    </a>
+
+    <div class="sidebar-section">System</div>
+    <a class="sidebar-item" [class.active]="activeMenu==='reports'" (click)="setMenu('reports')">
+      <i class="ti ti-chart-bar icon"></i> Reports
+    </a>
+    <a class="sidebar-item" [class.active]="activeMenu==='settings'" (click)="setMenu('settings')">
+      <i class="ti ti-settings icon"></i> Settings
+    </a>
+  </aside>
+
+  <!-- Main content -->
+  <main class="dash-main">
+    <div class="dash-header">
+      <h2>Dashboard</h2>
+      <p>Monday, June 09, 2026</p>
+    </div>
+
+    <!-- Stat cards -->
+    <div class="stats-grid">
+      <div class="stat" *ngFor="let s of stats">
+        <div class="stat-label">{{ s.label }}</div>
+        <div class="stat-value">{{ s.value }}</div>
+      </div>
+    </div>
+
+    <!-- Content panels -->
+    <div class="content-grid">
+
+      <!-- Recent employees -->
+      <div class="panel">
+        <h3>Recent employees</h3>
+        <div class="user-row" *ngFor="let u of recentEmployees">
+          <div class="avatar">{{ u.initials }}</div>
+          <div class="user-info">
+            <div class="name">{{ u.name }}</div>
+            <div class="role">{{ u.role }}</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Leave requests -->
+      <div class="panel">
+        <h3>Leave requests</h3>
+        <div class="row-item" *ngFor="let r of leaveRequests">
+          <span>{{ r.name }}</span>
+          <span class="badge" [class]="'badge-' + r.status.toLowerCase()">{{ r.status }}</span>
+        </div>
+      </div>
+
+      <!-- Attendance overview -->
+      <div class="panel">
+        <h3>Attendance overview</h3>
+        <div class="attendance-bar" *ngFor="let a of attendance">
+          <div class="bar-label">
+            <span>{{ a.label }}</span>
+            <span>{{ a.percent }}%</span>
+          </div>
+          <div class="bar-track">
+            <div class="bar-fill" [style.width]="a.percent + '%'"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Quick actions -->
+      <div class="panel">
+        <h3>Quick actions</h3>
+        <button class="action-btn" *ngFor="let a of quickActions">
+          {{ a.label }}
+        </button>
+      </div>
+
+    </div>
+</main>
+
+  <!-- Mobile bottom navigation -->
+  <nav class="mobile-nav">
+    <button class="mobile-nav-item" [class.active]="activeMenu==='dashboard'" (click)="setMenu('dashboard')">
+      <i class="ti ti-layout-dashboard"></i>
+      <span>Home</span>
+    </button>
+    <button class="mobile-nav-item" [class.active]="activeMenu==='employees'" (click)="setMenu('employees')">
+      <i class="ti ti-users"></i>
+      <span>People</span>
+    </button>
+    <button class="mobile-nav-item" [class.active]="activeMenu==='attendance'" (click)="setMenu('attendance')">
+      <i class="ti ti-calendar-check"></i>
+      <span>Attend.</span>
+    </button>
+    <button class="mobile-nav-item" [class.active]="activeMenu==='leave'" (click)="setMenu('leave')">
+      <i class="ti ti-beach"></i>
+      <span>Leave</span>
+    </button>
+    <button class="mobile-nav-item" [class.active]="activeMenu==='settings'" (click)="setMenu('settings')">
+      <i class="ti ti-settings"></i>
+      <span>Settings</span>
+    </button>
+  </nav>
+
+</div>

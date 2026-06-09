@@ -1,0 +1,55 @@
+<nav class="navbar">
+  <div class="nav-left">
+    <a class="brand" routerLink="/">HRIS <span>System</span></a>
+    <ng-container *ngIf="isLoggedIn">
+      <div class="nav-sep"></div>
+      <span class="nav-page">{{ currentPage }}</span>
+    </ng-container>
+  </div>
+
+  <div class="nav-links" *ngIf="!isLoggedIn">
+    <a class="nav-link" routerLink="/" routerLinkActive="active" [routerLinkActiveOptions]="{exact:true}">Home</a>
+    <a class="nav-link" href="#">Features</a>
+    <a class="nav-link" href="#">About</a>
+  </div>
+  <div *ngIf="isLoggedIn" class="nav-center-spacer"></div>
+
+  <div class="nav-right" *ngIf="!isLoggedIn">
+    <button class="btn-ghost" routerLink="/login">Log in</button>
+    <div class="nav-divider"></div>
+    <button class="btn-solid" routerLink="/register">Get started</button>
+  </div>
+
+  <div class="nav-right" *ngIf="isLoggedIn">
+    <button class="icon-btn" aria-label="Search">
+      <i class="ti ti-search"></i>
+    </button>
+    <button class="icon-btn" aria-label="Notifications">
+      <i class="ti ti-bell"></i>
+    </button>
+    <div class="nav-divider"></div>
+    <div class="user-pill" (click)="logout()">
+      <div class="avatar">JS</div>
+      <span class="user-name">Joseph</span>
+      <i class="ti ti-chevron-down"></i>
+    </div>
+  </div>
+
+  <button class="hamburger" (click)="toggleMenu()" aria-label="Toggle menu">
+    <i class="ti ti-menu-2"></i>
+  </button>
+</nav>
+
+<div class="mobile-menu" [class.open]="menuOpen">
+  <ng-container *ngIf="!isLoggedIn">
+    <a routerLink="/" (click)="closeMenu()">Home</a>
+    <a href="#features" (click)="closeMenu()">Features</a>
+    <a href="#about" (click)="closeMenu()">About</a>
+    <a routerLink="/login" (click)="closeMenu()">Log in</a>
+    <a routerLink="/register" (click)="closeMenu()">Get started</a>
+  </ng-container>
+  <ng-container *ngIf="isLoggedIn">
+    <a routerLink="/dashboard" (click)="closeMenu()">Dashboard</a>
+    <a (click)="logout()">Log out</a>
+  </ng-container>
+</div>

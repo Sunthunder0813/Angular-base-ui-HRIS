@@ -1,0 +1,23 @@
+<app-navbar></app-navbar>
+
+<section class="hero">
+  <p class="eyebrow">Human Resource Information System</p>
+  <h1>Manage your workforce, all in one place</h1>
+  <div class="divider"></div>
+  <p class="sub">Track employees, attendance, payroll, and leave — designed for teams that need clarity without complexity.</p>
+  <div class="hero-btns">
+    <a routerLink="/register" class="btn btn-primary">Get started</a>
+    <a routerLink="/login" class="btn">Log in</a>
+  </div>
+</section>
+
+<section class="features">
+  <div class="feature-card" *ngFor="let f of features">
+  <h3>{{ f.title }}</h3>
+  <p>{{ f.desc }}</p>
+</div>
+</section>
+
+<footer class="footer">
+  <p>&copy; 2026 HRIS. All rights reserved.</p>
+</footer>

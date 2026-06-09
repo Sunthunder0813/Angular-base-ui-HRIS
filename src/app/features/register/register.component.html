@@ -1,0 +1,88 @@
+<app-navbar></app-navbar>
+
+<div class="auth-wrap">
+  <div class="auth-card">
+    <h2>Create an account</h2>
+    <p class="sub">Set up your HRIS workspace</p>
+
+    <form (ngSubmit)="onSubmit()">
+      <div class="form-row">
+        <div class="form-group">
+          <label for="firstName">First name</label>
+          <input
+            id="firstName"
+            type="text"
+            [(ngModel)]="firstName"
+            name="firstName"
+            placeholder="Juan"
+            required
+          />
+        </div>
+        <div class="form-group">
+          <label for="lastName">Last name</label>
+          <input
+            id="lastName"
+            type="text"
+            [(ngModel)]="lastName"
+            name="lastName"
+            placeholder="dela Cruz"
+            required
+          />
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label for="email">Work email</label>
+        <input
+          id="email"
+          type="email"
+          [(ngModel)]="email"
+          name="email"
+          placeholder="you@company.com"
+          required
+        />
+      </div>
+
+      <div class="form-group">
+        <label for="department">Department</label>
+        <select id="department" [(ngModel)]="department" name="department">
+          <option value="">Select department</option>
+          <option value="hr">Human Resources</option>
+          <option value="finance">Finance</option>
+          <option value="operations">Operations</option>
+          <option value="it">IT</option>
+        </select>
+      </div>
+
+      <div class="form-group">
+        <label for="password">Password</label>
+        <input
+          id="password"
+          type="password"
+          [(ngModel)]="password"
+          name="password"
+          placeholder="Min. 8 characters"
+          required
+        />
+      </div>
+
+      <div class="form-group">
+        <label for="confirmPassword">Confirm password</label>
+        <input
+          id="confirmPassword"
+          type="password"
+          [(ngModel)]="confirmPassword"
+          name="confirmPassword"
+          placeholder="Repeat password"
+          required
+        />
+      </div>
+
+      <button type="submit" class="btn btn-primary">Create account</button>
+    </form>
+
+    <p class="auth-footer">
+      Already have an account? <a routerLink="/login">Sign in</a>
+    </p>
+  </div>
+</div>
